@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Chanul Dilhara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span class="dot">&gt;_</span> chanul</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      <ul class="tabs">
+        <li><a class="tab" href="index.html">home</a></li>
+        <li><a class="tab" href="about.html">about</a></li>
+        <li><a class="tab" href="skills.html">skills</a></li>
+        <li><a class="tab" href="projects.html">projects</a></li>
+        <li><a class="tab" href="resume.html">resume</a></li>
+        <li><a class="tab" href="contact.html">contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="wrap page-head">
+      <p class="eyebrow">about</p>
+      <h1>Hi, I'm Chanul.</h1>
+    </div>
+
+    <section class="section-tight">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <div class="about-photo">
+            <img src="MEDIA/chanul2.jpg" alt="Portrait of Chanul Dilhara">
+          </div>
+          <ul class="fact-list">
+            <li><b>Name</b><span>R. M. Chanul Dilhara Yasanayaka</span></li>
+            <li><b>University</b><span>University of Westminster</span></li>
+            <li><b>Based in</b><span>Horana, Sri Lanka</span></li>
+            <li><b>Focus</b><span>SE, ML and Data Science</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <div class="panel">
+            <div class="panel-label">about</div>
+            <div class="panel-body prose">
+              <p>I'm a Computer Science student at the University of Westminster, focusing on Software Engineering and
+                Machine Learning. I love writing clean code and building intelligent systems that actually solve
+                problems.</p>
+              <p>While my main focus is software and AI, I like looking at tech from a few different angles. My past
+                experience as a hardware technician helps me understand what's happening under the hood, and my
+                background in graphic design reminds me that even the smartest backend is useless without a great user
+                experience.</p>
+              <p>Right now, I'm bringing all these skills together to build an accessible health platform. Always happy
+                to chat about coding, AI, or building cool things.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap reveal">
+        <div class="grid values-grid-5" style="margin-top: var(--sp-4);">
+          <div class="card">
+            <h3>💻 Software & AI</h3>
+            <p>Clean code and intelligent systems that solve real problems.</p>
+          </div>
+          <div class="card">
+            <h3>🔧 Hardware background</h3>
+            <p>Past experience as a hardware technician - I understand what's under the hood.</p>
+          </div>
+          <div class="card">
+            <h3>🎨 Design eye</h3>
+            <p>A graphic design background that keeps user experience front of mind.</p>
+          </div>
+          <div class="card">
+            <h3>📷 Photographer</h3>
+            <p>Capturing moments and perspectives that tell a story through the lens.</p>
+          </div>
+          <div class="card">
+            <h3>🎬 Video editor</h3>
+            <p>Crafting visual narratives with sharp editing and creative storytelling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="mono">© <span id="year"></span> | Chanul Dilhara</span>
+      <div class="footer-links">
+        <a href="https://github.com/chanul212" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/chanul-dilhara-0a35a6379/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/chanul.dilhara" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/chanul_dilhara_/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:rmcdilhara123@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var tabs = document.querySelector('.tabs');
+      if (toggle && tabs) {
+        toggle.addEventListener('click', function () {
+          var open = tabs.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        tabs.addEventListener('click', function (e) {
+          if (e.target.closest('.tab')) tabs.classList.remove('open');
+        });
+      }
+      var current = (window.location.pathname.split('/').pop() || 'index.html');
+      document.querySelectorAll('.tab').forEach(function (t) {
+        var href = t.getAttribute('href');
+        if (href === current) { t.classList.add('active'); t.setAttribute('aria-current', 'page'); }
+      });
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+
+</html>

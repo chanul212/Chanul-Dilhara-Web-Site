@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chanul Dilhara - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="MEDIA/background_loop_1.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span class="dot">&gt;_</span> chanul</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      <ul class="tabs">
+        <li><a class="tab" href="index.html">home</a></li>
+        <li><a class="tab" href="about.html">about</a></li>
+        <li><a class="tab" href="skills.html">skills</a></li>
+        <li><a class="tab" href="projects.html">projects</a></li>
+        <li><a class="tab" href="resume.html">resume</a></li>
+        <li><a class="tab" href="contact.html">contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal is-visible">
+          <h1 class="hero-name">Chanul Dilhara<span class="accent">.</span></h1>
+          <p class="hero-role">Undergraduate of BSc (Hons) Computer Science <br> University of Westminster, London</p>
+
+          <div class="panel" style="margin-bottom: var(--sp-3);">
+            <div class="panel-label">who_am_i</div>
+            <div class="panel-body">
+              <div class="line"><span class="prompt">#</span> who_am_i</div>
+              <div class="line cmd-out type-line">
+                <span data-type-target
+                  data-phrases='["CS student building the fundamentals.", "Learning to turn logic into software.", "Based in Horana, Sri Lanka.", "Curious, consistent, still compiling."]'></span><span
+                  class="cursor"></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-desc">I'm a second-year Computer Science undergraduate learning to design, build and reason
+            about software - one project at a time. This site tracks what I'm learning, building and shipping along the
+            way.</p>
+
+          <div class="btn-row">
+            <a href="projects.html" class="btn btn-primary">View projects</a>
+            <a href="contact.html" class="btn">Get in touch</a>
+          </div>
+
+
+        </div>
+
+        <div class="reveal is-visible">
+          <div class="photo-frame">
+            <img src="MEDIA/chanul.jpg" alt="Portrait of Chanul Dilhara">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <p class="eyebrow">quick links</p>
+        <h2 style="margin-bottom: var(--sp-3);">Find your way around</h2>
+        <div class="grid quick-links">
+          <div class="card reveal">
+            <span class="n">01</span>
+            <h3>Skills</h3>
+            <p>Languages, tools and technologies I'm currently learning and using.</p>
+            <a class="go" href="skills.html">open skills →</a>
+          </div>
+          <div class="card reveal">
+            <span class="n">02</span>
+            <h3>Projects</h3>
+            <p>Demo builds and coursework projects - more added as I go.</p>
+            <a class="go" href="projects.html">open projects →</a>
+          </div>
+          <div class="card reveal">
+            <span class="n">03</span>
+            <h3>Contact</h3>
+            <p>Reach out about internships, collaboration or just to say hi.</p>
+            <a class="go" href="contact.html">open contact →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="mono">© <span id="year"></span> | Chanul Dilhara</span>
+      <div class="footer-links">
+        <a href="https://github.com/chanul212" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/chanul-dilhara-0a35a6379/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/chanul.dilhara" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/chanul_dilhara_/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:rmcdilhara123@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---- shared site behaviour: nav, active tab, scroll reveal, typing effect ---- */
+    document.addEventListener('DOMContentLoaded', function () {
+
+      var toggle = document.querySelector('.nav-toggle');
+      var tabs = document.querySelector('.tabs');
+      if (toggle && tabs) {
+        toggle.addEventListener('click', function () {
+          var open = tabs.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        tabs.addEventListener('click', function (e) {
+          if (e.target.closest('.tab')) tabs.classList.remove('open');
+        });
+      }
+
+      var current = (window.location.pathname.split('/').pop() || 'index.html');
+      document.querySelectorAll('.tab').forEach(function (t) {
+        var href = t.getAttribute('href');
+        if (href === current || (current === '' && href === 'index.html')) {
+          t.classList.add('active');
+          t.setAttribute('aria-current', 'page');
+        }
+      });
+
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      var typeTarget = document.querySelector('[data-type-target]');
+      if (typeTarget) {
+        var phrases = [];
+        try { phrases = JSON.parse(typeTarget.getAttribute('data-phrases') || '[]'); }
+        catch (e) { phrases = []; }
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (phrases.length && !prefersReduced) {
+          var pIndex = 0, cIndex = 0, deleting = false;
+          var typeSpeed = 55, deleteSpeed = 30, holdTime = 1400, gapTime = 400;
+          function tick() {
+            var phrase = phrases[pIndex];
+            if (!deleting) {
+              cIndex++;
+              typeTarget.textContent = phrase.slice(0, cIndex);
+              if (cIndex === phrase.length) { deleting = true; setTimeout(tick, holdTime); return; }
+              setTimeout(tick, typeSpeed);
+            } else {
+              cIndex--;
+              typeTarget.textContent = phrase.slice(0, cIndex);
+              if (cIndex === 0) { deleting = false; pIndex = (pIndex + 1) % phrases.length; setTimeout(tick, gapTime); return; }
+              setTimeout(tick, deleteSpeed);
+            }
+          }
+          tick();
+        } else if (phrases.length) {
+          typeTarget.textContent = phrases[0];
+        }
+      }
+
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+
+</html>
