@@ -1024,6 +1024,16 @@ hr.rule {
   transform: scale(1.05);
 }
 
+.proj-thumb-code {
+  background: radial-gradient(circle at 30% 30%, rgba(59, 125, 251, 0.22), var(--navy) 72%);
+  color: var(--cyan);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 1rem;
+}
+
 .proj-card h3 {
   font-size: 1.08rem;
   margin-bottom: 0.3em;
@@ -1191,6 +1201,45 @@ hr.rule {
   gap: 0.4em;
 }
 
+.r-skill-rows {
+  display: grid;
+  gap: 0.85em;
+}
+
+.r-skill-row {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 0.5em 1rem;
+  align-items: baseline;
+}
+
+.r-skill-label {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 600px) {
+  .r-skill-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.r-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45em;
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.r-list li::marker {
+  color: var(--blue-bright);
+}
+
 @media print {
   .site-header,
   .site-footer,
@@ -1213,8 +1262,14 @@ hr.rule {
 
   .r-top h2,
   .r-item .line1 b,
+  .r-list,
+  .r-section p,
   h1 {
     color: #111;
+  }
+
+  .r-skill-label {
+    color: #333;
   }
 
   .r-section h3 {
