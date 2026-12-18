@@ -1071,6 +1071,37 @@ hr.rule {
   padding: clamp(1.75rem, 4vw, 3rem);
 }
 
+/* ---- Services Page ---- */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.service-card .n {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: var(--sp-1);
+}
+
+.service-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.45em;
+}
+
+.service-card p {
+  font-size: 0.92rem;
+  flex-grow: 1;
+}
+
+.service-card .proj-tags {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
 /* ---- Resume Page (+ Print) ---- */
 .head-row {
   display: flex;
